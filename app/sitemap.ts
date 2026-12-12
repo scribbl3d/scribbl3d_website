@@ -1,6 +1,9 @@
 import { prisma } from '@/lib/prisma';
 import { MetadataRoute } from 'next';
 
+// Regenerate hourly so newly published blogs/products appear without a redeploy
+export const revalidate = 3600;
+
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const baseUrl = (process.env.NEXT_PUBLIC_BASE_URL || 'https://www.scribbl3d.com').replace(/\/+$/, '');
   

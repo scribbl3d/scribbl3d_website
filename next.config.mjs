@@ -127,17 +127,6 @@ const nextConfig = {
                 destination: '/',
                 permanent: true,
             },
-            // Fix internal blog redirects
-            {
-                source: '/blog/monsgeeks-m1w-keychron-q5-pro',
-                destination: '/blog/monsgeeks-m1w-keychron-q5-pro/',
-                permanent: true,
-            },
-            {
-                source: '/blog/redragon-k617-fizz-60-khytryn-q3-qk',
-                destination: '/blog/redragon-k617-fizz-60-khytryn-q3-qk/',
-                permanent: true,
-            },
             // Moved categories (household-utilities and wall-decor)
             {
                 source: '/household-utilities',

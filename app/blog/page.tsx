@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import Link from 'next/link';
 import { prisma } from '@/lib/prisma';
 import BlogList from "./_components/blog-list";
 import CollectionPageSchema from '@/components/seo/CollectionPageSchema';
@@ -78,6 +79,26 @@ export default async function BlogPage() {
             />
             <div className="container mx-auto px-4 py-8 pt-[100px]">
                 <BlogList initialBlogs={JSON.parse(JSON.stringify(publishedBlogs))} />
+                {/* Server-rendered index so crawlers can reach every post beyond "Load more" */}
+                {publishedBlogs.length > 0 && (
+                    <nav aria-labelledby="all-articles-heading" className="mt-12 border-t border-[#E8E3D9] pt-8">
+                        <h2 id="all-articles-heading" className="mb-4 text-lg font-semibold text-gray-900">
+                            All articles
+                        </h2>
+                        <ul className="grid gap-2 sm:grid-cols-2">
+                            {publishedBlogs.map((b) => (
+                                <li key={b.id}>
+                                    <Link
+                                        href={`/blog/${b.slug || b.id}`}
+                                        className="text-sm text-gray-700 hover:text-blue-700 hover:underline focus-visible:underline"
+                                    >
+                                        {b.title}
+                                    </Link>
+                                </li>
+                            ))}
+                        </ul>
+                    </nav>
+                )}
             </div>
         </>
     );
